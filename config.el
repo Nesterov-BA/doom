@@ -2,6 +2,8 @@
 (add-to-list 'exec-path (expand-file-name "~/.local/bin"))
 (add-to-list 'exec-path (expand-file-name "~/.local/share/cargo/bin"))
 (add-to-list 'exec-path (expand-file-name "/home/boris/.config/doom/helpers/.venv/bin"))
+(add-to-list 'exec-path
+             (expand-file-name "~/.config/doom/helpers/node_modules/.bin"))
 (add-to-list 'exec-path "/usr/local/bin")
 
 (setq doom-font (font-spec :family "JetBrainsMono Nerd Font Mono" :size 22)
@@ -53,6 +55,15 @@
   (set-formatter! 'python-json '("python3" "-m" "json.tool") :modes '(json-mode json-ts-mode))
   (setf (alist-get 'json-mode apheleia-mode-alist) 'python-json)
   (setf (alist-get 'json-ts-mode apheleia-mode-alist) 'python-json)
+  (setf (alist-get 'prettier-markdown apheleia-formatters)
+        '("prettier" "--parser" "markdown"
+          "--stdin-filepath" filepath))
+
+  (setf (alist-get 'markdown-mode apheleia-mode-alist)
+        'prettier-markdown)
+
+  (setf (alist-get 'gfm-mode apheleia-mode-alist)
+        'prettier-markdown)
   )
 
 (defun my/cpp-compile-and-run ()
@@ -125,3 +136,14 @@
             (message "Converted to %s" org-file))
         (display-buffer "*pandoc*")
         (user-error "Pandoc failed (status %s); see *pandoc* buffer" status)))))
+
+(use-package! csv-mode
+  :mode "\\.csv\\'"
+  :init
+  (setq csv-align-style 'left
+        csv-align-padding 3)
+  :config
+  (add-hook 'csv-mode-hook
+            (lambda ()
+              (setq-local truncate-lines t)
+              (csv-align-mode 1))))

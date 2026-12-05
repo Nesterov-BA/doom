@@ -62,3 +62,4 @@
 (package! laas)
 (package! orgmdb)
 (package! rainbow-mode)
+(package! csv-mode)
