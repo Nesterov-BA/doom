@@ -63,3 +63,4 @@
 (package! orgmdb)
 (package! rainbow-mode)
 (package! csv-mode)
+(package! kdl-mode)

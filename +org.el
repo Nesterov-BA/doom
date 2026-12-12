@@ -106,6 +106,8 @@
             (yas-expand-snippet "\\mathbb\{$1\}$0"))
     "norm" (lambda () (interactive)
              (yas-expand-snippet "\\|$1\\|$0"))
+    "part" (lambda () (interactive)
+             (yas-expand-snippet "\\frac{\\partial $1}{\\partial $2}$0"))
     "RR" "\\mathbb{R}"
     "NN" "\\mathbb{N}"
     "ZZ" "\\mathbb{Z}"

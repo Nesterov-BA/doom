@@ -147,3 +147,12 @@
             (lambda ()
               (setq-local truncate-lines t)
               (csv-align-mode 1))))
+
+(defun my/doom-sync-fix-stdin (args)
+  (if (equal (car args) "bin/doom sync -B -e")
+      (cons (concat (car args) " </dev/null")
+            (cdr args))
+    args))
+
+(advice-add 'compilation-start :filter-args
+            #'my/doom-sync-fix-stdin)
